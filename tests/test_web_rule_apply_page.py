@@ -21,7 +21,6 @@ import pytest
 from nicegui import ui
 from nicegui.elements.mixins.label_element import LabelElement
 from nicegui.elements.mixins.text_element import TextElement
-from nicegui.testing.user_notify import UserNotify
 from sqlalchemy import delete, select
 from test_run_events import service_with_pages
 from test_sync import LONG, A, B, entry, feed_video, upcoming
@@ -185,18 +184,6 @@ class EndedChild:
         pass
 
     kill = terminate
-
-
-class TypedNotify(UserNotify):
-    """The notifications of a simulated browser with their type. ``user.notify = TypedNotify()`` puts it in place."""
-
-    def __init__(self):
-        super().__init__()
-        self.typed = []
-
-    def __call__(self, message, **kwargs):
-        super().__call__(message, **kwargs)
-        self.typed.append((message, kwargs.get("type")))
 
 
 class Gate:
@@ -598,7 +585,7 @@ async def test_the_preview_of_a_saved_rule_shows_what_the_next_run_does_with_the
     ]
     await user.open("/rules")
     await open_editor(user, 1)
-    assert element_of(user, "rule-catch-up").value is None
+    assert element_of(user, "rule-catch-up").value == ""
 
     await preview_in_editor(user)
     assert shown(user, "preview-table") == [("Long", "Will be added"), ("In the playlist", "Already in the playlist")]
@@ -1157,7 +1144,6 @@ async def test_a_failed_apply_shows_the_error_of_its_run(user, sessions, account
 
 
 async def test_an_apply_with_errors_counts_them(user, sessions, settings, account_copy, youtube, children):
-    notify = user.notify = TypedNotify()
     store_cookies(sessions, settings)
     saved_rule(sessions, channels=(A, B))
     youtube.uploads[A] = [entry("new", A, day=today())]
@@ -1174,7 +1160,7 @@ async def test_an_apply_with_errors_counts_them(user, sessions, settings, accoun
     (run,) = runs(sessions)
     text = f"The apply is done with errors. Videos added: 1. Errors: 1. The History page shows them in run {run.id}."
     assert text_of(user, "apply-status") == text
-    assert notify.typed == [(text, "warning")]
+    assert user.notifications == [(text, "warning")]
     with sessions() as session:
         actions = session.scalars(select(RunAction).where(RunAction.run_id == run.id).order_by(RunAction.id)).all()
         assert [(action.action, action.channel_id) for action in actions] == [
@@ -1282,7 +1268,6 @@ async def test_the_dialog_and_the_banner_show_the_count_while_the_apply_runs_and
     nicegui_globals, settings, sessions, account_copy, youtube, children
 ):
     async with service_with_pages(settings, children) as (user, services):
-        notify = user.notify = TypedNotify()
         await preview_a_saved_rule(user, sessions, settings, youtube)
         assert not banner_shown(user)
 
@@ -1299,7 +1284,7 @@ async def test_the_dialog_and_the_banner_show_the_count_while_the_apply_runs_and
         services.run_events.finished.emit(run.id + 1, RunStatus.SUCCEEDED)
         await asyncio.sleep(SETTLE_SECONDS)
         assert text_of(user, "apply-status") == running
-        assert notify.typed == []
+        assert user.notifications == []
 
         gate.release()
 
@@ -1313,7 +1298,7 @@ async def test_the_dialog_and_the_banner_show_the_count_while_the_apply_runs_and
         assert text_of(user, "apply-status") == done
         assert not banner_shown(user)
         # The end of the run and the end of its task both reach the dialog, and the dialog tells the end once.
-        assert notify.typed == [(done, "positive")]
+        assert user.notifications == [(done, "positive")]
 
 
 async def test_the_dialog_shows_the_state_of_the_request_budget_while_the_apply_runs(

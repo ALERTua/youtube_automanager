@@ -1077,12 +1077,12 @@ async def test_a_saved_rule_opens_with_an_empty_field_and_a_change_of_the_rule_f
     store(sessions, rule(1, "Saved"))
     await user.open("/rules")
     await open_editor(user, 1)
-    assert element_of(user, "rule-catch-up").value is None
+    assert element_of(user, "rule-catch-up").value == ""
 
     # The name and the playlist do not change which videos match.
     set_value(user, "rule-name", "Renamed")
     set_value(user, "rule-playlist", "PLhome")
-    assert element_of(user, "rule-catch-up").value is None
+    assert element_of(user, "rule-catch-up").value == ""
 
     set_value(user, "rule-no-shorts", True)
     assert element_of(user, "rule-catch-up").value == days_back(7).isoformat()
@@ -1099,7 +1099,7 @@ async def test_a_change_of_the_channels_or_the_condition_fills_the_field(user, s
         store(sessions, rule(1, "Saved", {"and": [LEVELS]}))
     await user.open("/rules")
     await open_editor(user, 1)
-    assert element_of(user, "rule-catch-up").value is None
+    assert element_of(user, "rule-catch-up").value == ""
 
     if change == "channels":
         set_value(user, "rule-channels", [A])

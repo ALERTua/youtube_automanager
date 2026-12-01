@@ -342,6 +342,8 @@ async def rules_page(services: Services) -> None:
                 columns=rule_columns(),
                 rows=[rule_row(rule, stored, zone, state.added.get(rule.id, AddedCounts())) for rule in shown],
                 row_key="id",
+                # The setter of pagination in NiceGUI 4 shows the paging bar, so the table hides it from the start.
+                pagination_controls=False,
             )
             .props("flat bordered dense")
             .classes("w-full cursor-pointer")
