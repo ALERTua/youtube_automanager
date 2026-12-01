@@ -528,7 +528,7 @@ class RuleEditor:
             self.catch_up_input = (
                 ui.input(
                     _("Also add videos from"),
-                    value=None if value is None else value.isoformat(),
+                    value=value.isoformat() if value is not None else "",
                     on_change=self._catch_up_changed,
                 )
                 .props(f"type=date outlined dense clearable min={earliest.isoformat()} max={today.isoformat()}")

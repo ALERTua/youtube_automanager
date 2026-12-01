@@ -29,6 +29,7 @@ from youtube_automanager.db.models import (
 )
 from youtube_automanager.web.ui import layout, rules_page
 from youtube_automanager.web.ui.common import accessibility_script, focus_when_drawn, remember_focus
+from youtube_automanager.web.ui.rule_form import OPERATORS
 
 pytestmark = [pytest.mark.anyio, pytest.mark.usefixtures("logging_setups", "no_logged_errors")]
 
@@ -382,7 +383,14 @@ async def test_each_field_of_the_rule_editor_has_a_name(user, stored_data):
         await eventually(lambda index=index: elements_of(user, f"field-{index}"), f"The condition {index}")
         set_value(user, f"field-{index}", field)
         if operator is not None:
-            await eventually(lambda index=index: elements_of(user, f"operator-{index}"), f"The operator {index}")
+            # The page builds the operator field again after the change of the field. NiceGUI 4 drops a value that the
+            # options of an element do not hold, so the test first waits for the options of the new field.
+            await eventually(
+                lambda index=index, field=field: (
+                    list(element_of(user, f"operator-{index}").options) == list(OPERATORS[field])
+                ),
+                f"The operator field of the condition {index}",
+            )
             set_value(user, f"operator-{index}", operator)
     await eventually(lambda: "value-8" in aria_labels(user), "The select of the last condition")
 

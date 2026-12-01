@@ -17,11 +17,9 @@ from nicegui import ElementFilter, ui
 from nicegui import app as nicegui_app
 from nicegui.app.app import State as NiceGUIState
 from nicegui.client import Client
-from nicegui.functions.notify import notify
 from nicegui.testing import User
 from nicegui.testing.general import nicegui_reset_globals
 from nicegui.testing.user_interaction import UserInteraction
-from nicegui.testing.user_notify import UserNotify
 from sqlalchemy import make_url
 
 from youtube_automanager.web.app import create_app
@@ -43,27 +41,22 @@ def store(sessions, *rows):
         session.add_all(rows)
 
 
-class RealNotify(UserNotify):
-    """Replaces the ``ui.notify`` of the user simulation, which only records the message and reads no context.
-
-    The real ``ui.notify`` takes the client from the current slot, and it raises when the element of that slot is gone.
-    A page that calls it from a handler of a deleted element must fail in a test as it fails in the service.
-    """
-
-    def __call__(self, message: str, **kwargs) -> None:
-        notify(message, **kwargs)
-        super().__call__(message, **kwargs)
-
-
 class PatientUser(User):
     """A simulated browser whose ``should_see`` waits up to WAIT_SECONDS for an element.
 
-    Its ``ui.notify`` is the real one, and the message shows in ``notify.messages`` only when the real one took it.
+    ``notifications`` holds the text and the type of each notification that the page showed.
     """
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
-        self.notify = RealNotify()
+        self.notifications: list[tuple[str, Any]] = []
+
+    def _simulate_browser(self, message_type: str, data: Any) -> None:
+        # The simulation of NiceGUI keeps only the text of a notification, so this also keeps its type. The page calls
+        # the real ``ui.notify``, so a call from a handler of a deleted element still fails the test.
+        if message_type == "notify":
+            self.notifications.append((data["message"], data.get("type")))
+        super()._simulate_browser(message_type, data)
 
     async def should_see(self, target=None, *, kind=None, marker=None, content=None, retries=SEE_RETRIES) -> None:
         if target is None:
