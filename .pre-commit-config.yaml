@@ -27,7 +27,7 @@ repos:
       - id: ruff-format
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.10
+    rev: 0.13.13
     hooks:
       - id: uv-lock
 
@@ -39,7 +39,7 @@ repos:
         args: [--locked]
 
   - repo: https://github.com/immanuwell/dockerfile-roast
-    rev: 1.7.0
+    rev: 1.8.0
     hooks:
       - id: droast
 
