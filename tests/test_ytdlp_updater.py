@@ -52,6 +52,7 @@ class FakeUv:
         self.stderr = ""
         self.error = None
         self.writes_install = True
+        self.metadata_version = None
         self.before_install = None
 
     def run(self, command, **kwargs):
@@ -64,7 +65,9 @@ class FakeUv:
             raise self.error
         if self.returncode == 0 and self.writes_install:
             channel = "nightly" if "--prerelease" in command else "stable"
-            self.make_install(target, command[-1].removeprefix("yt-dlp=="), channel)
+            self.make_install(
+                target, command[-1].removeprefix("yt-dlp=="), channel, metadata_version=self.metadata_version
+            )
         return subprocess.CompletedProcess(command, self.returncode, stdout="", stderr=self.stderr)
 
 
@@ -85,10 +88,10 @@ def pypi(monkeypatch, pypi_data):
 def make_install():
     """Writes what uv leaves in a --target folder, reduced to the files that the updater reads."""
 
-    def factory(folder, version, channel="stable", module_version=None):
+    def factory(folder, version, channel="stable", module_version=None, metadata_version=None):
         dist_info = folder / f"yt_dlp-{version}.dist-info"
         dist_info.mkdir(parents=True)
-        metadata = f"Metadata-Version: 2.4\nName: yt-dlp\nVersion: {version}\n"
+        metadata = f"Metadata-Version: 2.4\nName: yt-dlp\nVersion: {metadata_version or version}\n"
         (dist_info / "METADATA").write_text(metadata, encoding="utf-8")
         package = folder / "yt_dlp"
         package.mkdir()
@@ -132,6 +135,20 @@ def test_installed_version_is_the_pypi_version_from_the_metadata(make_install, t
 
     assert installed_version(target_dir) == STABLE
     assert "yt_dlp" not in sys.modules
+
+
+@pytest.mark.parametrize(
+    ("metadata_version", "expected"),
+    [("2026.08.19", STABLE), ("2026.10.10.233141dev", NIGHTLY), ("not a version", "not a version")],
+    ids=["stable", "nightly", "not-pep440"],
+)
+def test_installed_version_normalizes_the_version_line_of_the_metadata(
+    make_install, target_dir, metadata_version, expected
+):
+    # Since 2026.10.21, the wheels of yt-dlp write the Version line without the PEP 440 normalization of PyPI.
+    make_install(target_dir, expected, metadata_version=metadata_version)
+
+    assert installed_version(target_dir) == expected
 
 
 def test_installed_version_of_a_missing_folder_is_none(target_dir):
@@ -225,6 +242,21 @@ def test_first_update_creates_the_folder(uv, target_dir):
     assert result.old_version is None
     assert installed_version(target_dir) == NIGHTLY
     assert "CHANNEL = 'nightly'" in (target_dir / "yt_dlp" / "version.py").read_text(encoding="utf-8")
+
+
+def test_update_accepts_a_release_whose_metadata_writes_the_version_without_normalization(uv, old_install):
+    uv.metadata_version = "2026.10.10.233141dev"
+
+    first = update(old_install, "nightly")
+    second = update(old_install, "nightly")
+
+    assert first == ytdlp_updater.UpdateResult(
+        ok=True, channel="nightly", old_version=OLD, new_version=NIGHTLY, error=None
+    )
+    assert second == ytdlp_updater.UpdateResult(
+        ok=True, channel="nightly", old_version=NIGHTLY, new_version=NIGHTLY, error=None
+    )
+    assert len(uv.calls) == 1
 
 
 def test_update_installs_into_a_clean_new_folder_and_removes_leftovers(uv, old_install):

@@ -67,6 +67,19 @@ class UpdateResult:
 type Smoke = Callable[[Path, str], str | None]
 
 
+def _pypi_form(version: str) -> str:
+    """Return ``version`` in the normalized PEP 440 form that PyPI uses for the names of its releases.
+
+    Since 2026.10.21, the ``Version`` line in the metadata of a yt-dlp wheel is not normalized: ``2026.12.06`` for
+    ``2026.12.6``, and ``2026.12.09.232724dev`` for ``2026.12.9.232724.dev0``. A text that is not a PEP 440 version
+    stays as it is.
+    """
+    try:
+        return str(Version(version))
+    except InvalidVersion:
+        return version
+
+
 def installed_version(target_dir: Path) -> str | None:
     """Return the version of the yt-dlp distribution in ``target_dir`` as PyPI writes it, or None when there is none.
 
@@ -81,7 +94,7 @@ def installed_version(target_dir: Path) -> str | None:
     except (OSError, LookupError, ValueError) as error:
         LOG.warning("Cannot read the yt-dlp metadata in %s: %s", target_dir, error)
         return None
-    return version or None
+    return _pypi_form(version) if version else None
 
 
 def image_version() -> str | None:
@@ -91,7 +104,7 @@ def image_version() -> str | None:
     ``yt_dlp`` is not imported.
     """
     try:
-        return importlib.metadata.version(DISTRIBUTION)
+        return _pypi_form(importlib.metadata.version(DISTRIBUTION))
     except importlib.metadata.PackageNotFoundError:
         return None
 
