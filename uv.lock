@@ -160,14 +160,14 @@ wheels = [
 
 [[package]]
 name = "apscheduler"
-version = "3.11.3"
+version = "3.11.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "tzlocal" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8c/6b/eeff360196bb20b312c9e762a820fd1b2c6d809466c755ef57863478e454/apscheduler-3.11.3.tar.gz", hash = "sha256:cd2fcc9330039a81a5893472ad49facf23a6d5604cbe1d918c835c6de7834d5a", size = 110312, upload-time = "2026-06-28T19:39:22.493Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9a/3d/963e2e1cbda552fe468cf4cf4012d2578b284329b97d1cd8689afdb13636/apscheduler-3.11.4.tar.gz", hash = "sha256:057fc1520780346156f980dfb74e67ac37a447f09ae0502d0acf814b2d157ed8", size = 118733, upload-time = "2026-12-21T01:47:27.456Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/42/c9/8638db32514dbb9157b3d82680c6faea89283523edf9ed2415ea3884f2ae/apscheduler-3.11.3-py3-none-any.whl", hash = "sha256:bbeb2ec02d23d3c06a6c07ed7f0f3939ada6680eb121fae809a69bb42c537a30", size = 66024, upload-time = "2026-06-28T19:39:20.982Z" },
+    { url = "https://files.pythonhosted.org/packages/d2/94/9a4213c49d7a0af57f3e707d0f2bb0b9cb1b7f8bb466700ee835e1c88e75/apscheduler-3.11.4-py3-none-any.whl", hash = "sha256:3f2382b3159137bd690363b816a44e8055f0a71b9365abe092d5883f9e1c9ab9", size = 65534, upload-time = "2026-12-21T01:47:25.96Z" },
 ]
 
 [[package]]
@@ -422,18 +422,18 @@ wheels = [
 
 [[package]]
 name = "datalogic-py"
-version = "5.9.0"
+version = "5.10.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/9c/fd/0c075e1ebef05dc1ab14f5c763cdcbacaebc351115d0c139ce88a95447c1/datalogic_py-5.9.0.tar.gz", hash = "sha256:7fcf3230f78594fba377b613c1fcb58320e53fcd36d80b7a1fee93b3ce102229", size = 667507, upload-time = "2026-10-22T11:37:54.866Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/45/22/6d1143836c8fd03ce218590d7f658c9acb7a3b40f6f1fab1090c5061f727/datalogic_py-5.10.0.tar.gz", hash = "sha256:a18de1d9a1426910066c57475909041f36719b972b877c0292f6ca6cc2f3b2a6", size = 672958, upload-time = "2026-12-23T12:12:59.458Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b2/1d/f64766a832b584e44d509ba94ffd48e77e3d6cef5377487c08c7f8ed8d09/datalogic_py-5.9.0-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:8329aa8421694e9fd0c6dcb65b1f0d65c2834cc24784a9462aa5bdc9598aa347", size = 2647054, upload-time = "2026-10-22T11:37:41.279Z" },
-    { url = "https://files.pythonhosted.org/packages/67/21/1ce047cdf54bc11cbcfa8bb886947bd69f75356d143163b19b7b7d424198/datalogic_py-5.9.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:cd6f3249ad1bf0f1f18ee3d3c3531dc1b57beab7554230102cd4e50b12fb0edd", size = 2166635, upload-time = "2026-10-22T11:37:43.195Z" },
-    { url = "https://files.pythonhosted.org/packages/7a/26/485955736dc954cec8c93c4f35eb0e1afbfb0b8af1283d9dbe4ffc19cfe7/datalogic_py-5.9.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:280821668ed24c372a050caa629109474a3a47a906cb1bf464444d962117fe66", size = 2228477, upload-time = "2026-10-22T11:37:44.737Z" },
-    { url = "https://files.pythonhosted.org/packages/f2/19/2b9e709e241d53497bdf15e2eeb068d411cfa4a1fb1979cf1a47dcbea8af/datalogic_py-5.9.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:b34b76464ffbd7b9edc459ce822a3096c53396ca4de773b8963317f8b98c4eab", size = 2671176, upload-time = "2026-10-22T11:37:46.477Z" },
-    { url = "https://files.pythonhosted.org/packages/51/af/981ee7168b7630ae630e2fa253306d5bc50d8c5b98213532dd88447feb79/datalogic_py-5.9.0-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:c322dc22a1c255f9e8c1fb2c1514906c842fedc00a80a8422d7fb5f5062f4955", size = 2405427, upload-time = "2026-10-22T11:37:48.081Z" },
-    { url = "https://files.pythonhosted.org/packages/ed/3f/6781a61a00a2ec472282214f28afa834e445ff1bfb8883ea16ca668ca940/datalogic_py-5.9.0-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:175d2dd9a5750302be428e022b400f0968601c9b7dc153f08502a8745caac8d0", size = 2888237, upload-time = "2026-10-22T11:37:49.765Z" },
-    { url = "https://files.pythonhosted.org/packages/3f/5f/da770174fe0c5539f523b6b575ae3ae22bdb158eb7134323972cc5cc2389/datalogic_py-5.9.0-cp310-abi3-win_amd64.whl", hash = "sha256:7594573bc6f695a3ea0d2d0c06d6f85072178e6f137809af1e3d8752af42a5dc", size = 2685736, upload-time = "2026-10-22T11:37:51.263Z" },
-    { url = "https://files.pythonhosted.org/packages/5f/b0/8975631399885ba3ac50088ef71614a4ded4b54cd991b3295d9b9a6ba04b/datalogic_py-5.9.0-cp310-abi3-win_arm64.whl", hash = "sha256:b90e6920cfb33aab862fc4694e38969bafa318b1891523b731190651dd8beb56", size = 2243712, upload-time = "2026-10-22T11:37:53.099Z" },
+    { url = "https://files.pythonhosted.org/packages/51/29/a60ca1e59a7f21aeb40885611025a16673410e4b66e422b0e8e90ebb8b5e/datalogic_py-5.10.0-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:fbbaea9b8471fe01761b1e8a1b26638c5fc496a0d013fb8ff88ba766e96ce598", size = 2666713, upload-time = "2026-12-23T12:12:47.508Z" },
+    { url = "https://files.pythonhosted.org/packages/3a/0b/7a249e9b0367a0420292e68f34d43487eec25913395dbc2cba01feb600fe/datalogic_py-5.10.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:081affa90cc7caa2d618041f6268141a4cdd8603c5267d195dc5e833686c620a", size = 2190880, upload-time = "2026-12-23T12:12:49.315Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/e9/f38f0228bb2545bfd9948ba57fe92025d7f3d990a6cc7b3e4872ec52fabb/datalogic_py-5.10.0-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:9bd34f21e63dd9e3c0a7081a8edfe6e363d4e1492cf26ddbf7634ec988ca58f4", size = 2208292, upload-time = "2026-12-23T12:12:50.771Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/d9/faf3f72bee59f72d930ccc75b58742ac33deba07d461fcc005b4e90806f1/datalogic_py-5.10.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b0f39ff8b81185ffe58c7d340bab8af9044ac65c7188b562b6cab27ff130d1f0", size = 2655853, upload-time = "2026-12-23T12:12:52.049Z" },
+    { url = "https://files.pythonhosted.org/packages/71/ea/2977913db0b239f4487db015ad4c2a4c0d4164b5e0e63272f4d796cfeaac/datalogic_py-5.10.0-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:ee492c0edd0fde3f4b93101ca9abb71d3010a074af8a55d53e59689d5accb017", size = 2387344, upload-time = "2026-12-23T12:12:53.774Z" },
+    { url = "https://files.pythonhosted.org/packages/91/76/f1233fe5fb701ebcec20a398f80bbc8e800b6ecd5defbed92b0cda4446ef/datalogic_py-5.10.0-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:e8475ddf3005ad62e7d6d4c564b63e0195d1e93acf23fa1ead5d7cf010379fd3", size = 2870784, upload-time = "2026-12-23T12:12:55.161Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/ea/2ccbd303cb24aa447495974fc90c32a34d323492b344af909953c6105a7d/datalogic_py-5.10.0-cp310-abi3-win_amd64.whl", hash = "sha256:4f8131b5c98c8998a464bf9ddde48d68cc6b527512498ca82e39a9f7df9ae395", size = 2701583, upload-time = "2026-12-23T12:12:56.645Z" },
+    { url = "https://files.pythonhosted.org/packages/1c/97/ed13e84d0c52ca6c37b302afa54fca069d48096027068b6bc1645dc1388b/datalogic_py-5.10.0-cp310-abi3-win_arm64.whl", hash = "sha256:17a6c1baeec219a0b46540f4103545d9a904b58615f91b00d38c8ad9939092d2", size = 2255146, upload-time = "2026-12-23T12:12:58.126Z" },
 ]
 
 [[package]]
@@ -465,7 +465,7 @@ wheels = [
 
 [[package]]
 name = "fastapi"
-version = "0.168.3"
+version = "0.168.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-doc" },
@@ -476,9 +476,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "typing-inspection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/10/90/26e35edac22d795c259f9c54dc97c28a08b53ec03c35225bfc5426974341/fastapi-0.168.3.tar.gz", hash = "sha256:cf94ae7ed632d1aefcd67c57367eef87550e553be913298775648f731fcc6c02", size = 569014, upload-time = "2026-12-17T21:44:07.009Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/af/d7/01905eb5767d515e69ba920cb0d498ec5d7d496840b16a6a9619caa042a2/fastapi-0.168.5.tar.gz", hash = "sha256:7d3b4f4377ac398b9e5ccb4bce7aa51f59151b871c6589cb09d5f6ec13e49706", size = 574327, upload-time = "2026-12-25T15:27:15.002Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5e/96/f77bb3a0a3fdaa6877bbe4cebf2b9792e495a267c3ded1483fe73f296b58/fastapi-0.168.3-py3-none-any.whl", hash = "sha256:8e53f25ff06f116f30b2478938bce798b8456b2c0ae0d3ef91939ae423226fcb", size = 165471, upload-time = "2026-12-17T21:44:05.508Z" },
+    { url = "https://files.pythonhosted.org/packages/53/a8/a3e5c64bf73a47ed5dcaebffa8f870e141cb764cc77315a99f88cf3e2962/fastapi-0.168.5-py3-none-any.whl", hash = "sha256:2abdef5085a70245d5e87ba742ef791abf14417879a9cd4471192712b967df64", size = 167103, upload-time = "2026-12-25T15:27:13.228Z" },
 ]
 
 [[package]]
@@ -523,15 +523,15 @@ wheels = [
 
 [[package]]
 name = "httpcore2"
-version = "2.18.1"
+version = "2.18.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "h11" },
     { name = "truststore" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz", hash = "sha256:102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e", size = 72736, upload-time = "2026-12-07T12:51:55.224Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz", hash = "sha256:a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d", size = 72949, upload-time = "2026-12-23T19:01:52.039Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3a/99/f09b0debe5548a1c72bda118309d664b281d463670d7afc54094e21784ab/httpcore2-2.18.1-py3-none-any.whl", hash = "sha256:7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252", size = 87299, upload-time = "2026-12-07T12:51:52.188Z" },
+    { url = "https://files.pythonhosted.org/packages/83/18/be7c49a7aa79290e42d8458b6d011d6f10f08f5d2f610fe9a35ed973cf60/httpcore2-2.18.2-py3-none-any.whl", hash = "sha256:cd1679a427a9ae15145b8c5489d38f1a2e3eaf800c6172ad5047c4eb0fececf9", size = 87423, upload-time = "2026-12-23T19:01:49.031Z" },
 ]
 
 [[package]]
@@ -585,7 +585,7 @@ wheels = [
 
 [[package]]
 name = "httpx2"
-version = "2.18.1"
+version = "2.18.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio", marker = "sys_platform != 'emscripten'" },
@@ -594,9 +594,9 @@ dependencies = [
     { name = "idna" },
     { name = "truststore", marker = "sys_platform != 'emscripten'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz", hash = "sha256:f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6", size = 106142, upload-time = "2026-12-07T12:51:56.39Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz", hash = "sha256:2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db", size = 107336, upload-time = "2026-12-23T19:01:53.317Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ec/bc/be583006efe6a5bd50d64d3bbbea90d2bd42a5541868eda4d13359e17d18/httpx2-2.18.1-py3-none-any.whl", hash = "sha256:72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372", size = 99428, upload-time = "2026-12-07T12:51:53.786Z" },
+    { url = "https://files.pythonhosted.org/packages/89/cf/47238c5b6763fb4467dd13e2b5a2c17b95bf96838280421a8f9818655c9b/httpx2-2.18.2-py3-none-any.whl", hash = "sha256:fd5a5442460e9ee9ca8c20cb8a804353a6405b53ede0deb63eecc530e357acc9", size = 100319, upload-time = "2026-12-23T19:01:50.627Z" },
 ]
 
 [[package]]
